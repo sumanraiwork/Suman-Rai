@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suman Rai — Sanatan Wisdom for the Modern World</title>
+<!-- Google Search Console ownership verification: replace the content value below with the
+     code Google gives you under Search Console > Settings > Ownership verification > HTML tag -->
+<meta name="google-site-verification" content="PASTE_YOUR_VERIFICATION_CODE_HERE" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
+
+  :root {
+    --void: #08060a;
+    --void-deep: #030203;
+    --navy: #0c1530;
+    --amber: #d98a3d;
+    --amber-bright: #f0ad5c;
+    --ember: #b9542a;
+    --ice: #8fb8d9;
+    --star: #f0e8d8;
+    --star-dim: #9a93a8;
+    --line: rgba(217, 138, 61, 0.18);
+    --line-ice: rgba(143, 184, 217, 0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--star);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body.lang-hi { font-family: 'Noto Serif Devanagari', serif; }
+  body.lang-hi h1, body.lang-hi h2, body.lang-hi h3, body.lang-hi h4, body.lang-hi .btn, body.lang-hi .eyebrow-label, body.lang-hi nav a {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+
+  [data-en], [data-hi] { display: none; }
+  body.lang-en [data-en] { display: revert; }
+  body.lang-hi [data-hi] { display: revert; }
+  body.lang-en span[data-en], body.lang-hi span[data-hi] { display: inline; }
+  body.lang-en div[data-en], body.lang-hi div[data-hi] { display: block; }
+  body.lang-en li[data-en], body.lang-hi li[data-hi] { display: list-item; }
+  body.lang-en p[data-en], body.lang-hi p[data-hi] { display: block; }
+
+  a, button { font-family: inherit; }
+  ::selection { background: var(--amber); color: var(--void); }
+
+  /* ===== STARFIELD / NEBULA CANVAS ===== */
+  #starfield {
+    position: fixed; inset: 0; z-index: 0; display: block;
+    background: var(--void);
+  }
+  .nebula-glow {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 45% 35% at 50% 30%, rgba(217,138,61,0.10), transparent 60%),
+      radial-gradient(ellipse 30% 25% at 15% 70%, rgba(143,184,217,0.06), transparent 60%),
+      radial-gradient(ellipse 35% 30% at 88% 55%, rgba(185,84,42,0.08), transparent 60%);
+  }
+  .sk-float {
+    position: absolute; font-family: 'Noto Serif Devanagari', serif;
+    color: rgba(217,138,61,0.16); pointer-events: none; white-space: nowrap;
+    user-select: none; z-index: 1;
+  }
+
+  /* page-load veil for orchestrated entrance */
+  .veil {
+    position: fixed; inset: 0; z-index: 999; background: var(--void-deep);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 1.1s ease, visibility 1.1s ease;
+  }
+  .veil.hide { opacity: 0; visibility: hidden; }
+  .veil .veil-om { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 56px; color: var(--amber-bright); opacity: 0.85; animation: veilPulse 1.6s ease-in-out infinite; text-shadow: 0 0 20px rgba(217,138,61,0.5); }
+  @keyframes veilPulse { 0%,100% { opacity: .5; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.05); } }
+
+  /* LANG TOGGLE */
+  .lang-toggle {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: rgba(8,6,10,0.7); border: 1px solid var(--line);
+    border-radius: 30px; padding: 4px; display: flex; gap: 2px; backdrop-filter: blur(8px);
+  }
+  .lang-toggle button {
+    border: none; background: none; color: var(--amber-bright);
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+    padding: 8px 18px; border-radius: 24px; cursor: pointer; transition: all .25s;
+  }
+  .lang-toggle button.active { background: var(--amber); color: var(--void); }
+
+  /* NAV */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center; padding: 20px 6vw;
+    background: linear-gradient(to bottom, rgba(3,2,3,0.88), transparent);
+  }
+  .topbar .brandmark { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .2em; color: var(--amber-bright); text-transform: uppercase; }
+  body.lang-hi .topbar .brandmark { letter-spacing: .05em; }
+  .topbar nav { display: none; }
+  @media (min-width: 760px) {
+    .topbar nav { display: flex; gap: 28px; margin-right: 130px; }
+    .topbar nav a { color: var(--star-dim); text-decoration: none; font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: .03em; transition: color .25s; }
+    .topbar nav a:hover { color: var(--amber-bright); }
+  }
+
+  main, footer, .topbar, .lang-toggle { position: relative; z-index: 5; }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* section transition divider — orbital line that draws in */
+  .orbit-divider { display: flex; justify-content: center; padding: 0; position: relative; height: 1px; }
+  .orbit-divider svg { width: 100%; max-width: 1080px; height: 60px; overflow: visible; }
+  .orbit-divider path { stroke: var(--amber); stroke-width: 1; fill: none; opacity: .35; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.4s ease; }
+  .orbit-divider.in path { stroke-dashoffset: 0; }
+  .orbit-divider circle { fill: var(--amber-bright); opacity: 0; transition: opacity 1s ease 1.2s; }
+  .orbit-divider.in circle { opacity: .9; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 130px 6vw 60px; position: relative;
+  }
+  .hero .om-sigil { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 64px; line-height: 1; color: var(--amber-bright); margin-bottom: 28px; opacity: 0; animation: riseIn 1.2s ease forwards .1s; text-shadow: 0 0 24px rgba(217,138,61,0.55); }
+  .hero .eyebrow { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--amber-bright); margin-bottom: 22px; opacity: 0; animation: riseIn 1s ease forwards .3s; }
+  body.lang-hi .hero .eyebrow { letter-spacing: .1em; }
+  .hero h1 { font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(34px, 6.2vw, 68px); line-height: 1.15; color: var(--star); max-width: 940px; opacity: 0; animation: riseIn 1.1s ease forwards .45s; text-shadow: 0 0 50px rgba(217,138,61,0.2); }
+  body.lang-hi .hero h1 { font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 700; }
+  .hero h1 em { font-style: normal; background: linear-gradient(120deg, var(--ember), var(--amber-bright)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .sanskrit-line { font-family: 'Noto Serif Devanagari', serif; font-size: 18px; color: var(--amber-bright); margin: 22px 0 8px; opacity: 0; animation: riseIn 1.1s ease forwards .58s; letter-spacing: .02em; }
+  .hero .sanskrit-line .byline { display: block; font-family: 'Inter', sans-serif; font-size: 11px; color: var(--star-dim); letter-spacing: .12em; margin-top: 6px; text-transform: uppercase; }
+  .hero .sub { font-size: clamp(17px, 2vw, 21px); color: var(--star-dim); font-style: italic; max-width: 600px; margin: 18px 0 40px; opacity: 0; animation: riseIn 1.1s ease forwards .7s; }
+  body.lang-hi .hero .sub { font-style: normal; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; opacity: 0; animation: riseIn 1.1s ease forwards .9s; }
+
+  @keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+  .scroll-cue { margin-top: 64px; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--star-dim); display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: .5; animation: riseIn 1.1s ease forwards 1.1s; }
+  .scroll-cue .line { width: 1px; height: 26px; background: linear-gradient(to bottom, var(--amber), transparent); animation: drip 2s ease-in-out infinite; }
+  @keyframes drip { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+
+  /* BUTTONS */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 2px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: .03em; text-decoration: none; cursor: pointer; border: none; transition: transform .25s ease, box-shadow .25s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: linear-gradient(135deg, var(--ember), var(--amber)); color: #1a0f02; box-shadow: 0 8px 30px rgba(217,138,61,0.3); }
+  .btn-primary:hover { box-shadow: 0 14px 40px rgba(217,138,61,0.45); }
+  .btn-ghost { background: transparent; color: var(--amber-bright); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--amber); background: rgba(217,138,61,0.07); }
+
+  /* SECTION SHELL */
+  section { padding: 100px 6vw; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .wrap-narrow { max-width: 760px; margin: 0 auto; }
+
+  .eyebrow-label { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--amber-bright); margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  body.lang-hi .eyebrow-label { letter-spacing: .06em; }
+  .eyebrow-label::before { content: ''; width: 22px; height: 1px; background: var(--amber); }
+
+  h2.title { font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(28px, 4vw, 44px); color: var(--star); line-height: 1.2; margin-bottom: 20px; }
+  body.lang-hi h2.title { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .lede { font-size: 21px; color: var(--star-dim); font-style: italic; max-width: 620px; }
+  body.lang-hi .lede { font-style: normal; }
+
+  .shloka { font-family: 'Noto Serif Devanagari', serif; font-size: 22px; color: var(--amber-bright); border-left: 2px solid var(--ember); padding-left: 20px; margin: 28px 0; line-height: 1.8; }
+  .shloka .translit { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--star-dim); margin-top: 8px; }
+  .shloka .credit { display: block; font-family: 'Inter', sans-serif; font-size: 11px; color: var(--star-dim); letter-spacing: .08em; margin-top: 6px; text-transform: uppercase; opacity: .7; }
+
+  /* ABOUT */
+  .about-sec { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .about-grid { display: grid; grid-template-columns: 200px 1fr; gap: 48px; margin-top: 50px; align-items: start; }
+  @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-portrait { width: 200px; height: 200px; border-radius: 50%; overflow: hidden; border: 1px solid var(--amber); box-shadow: 0 0 40px rgba(217,138,61,0.25); }
+  .about-portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .about-text p { color: var(--star-dim); font-size: 19px; margin-bottom: 16px; }
+  .about-text p strong { color: var(--star); font-weight: 500; }
+
+  /* CONTACT STRIP (telegram/whatsapp) */
+  .contact-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(217,138,61,0.06), transparent); }
+  .contact-strip .ct-icon { width: 40px; height: 40px; margin-bottom: 20px; opacity: .9; }
+  .contact-strip h3 { font-family: 'Cinzel', serif; font-size: clamp(20px, 2.6vw, 28px); color: var(--star); margin-bottom: 14px; }
+  body.lang-hi .contact-strip h3 { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .contact-strip p { color: var(--star-dim); max-width: 540px; margin: 0 auto 28px; font-size: 19px; }
+
+  /* PILLARS */
+  .pillars-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 44px; }
+  .pillar-chip { border: 1px solid var(--line); padding: 12px 22px; border-radius: 30px; font-family: 'Cinzel', serif; font-size: 15px; color: var(--amber-bright); letter-spacing: .03em; transition: all .25s; }
+  .pillar-chip:hover { border-color: var(--amber); background: rgba(217,138,61,0.06); }
+
+  /* GAP */
+  .gap-sec { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .gap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 50px; }
+  @media (max-width: 760px) { .gap-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .gap-col .gtag { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .08em; color: var(--amber-bright); margin-bottom: 14px; }
+  .gap-col p { color: var(--star-dim); font-size: 19px; }
+  .gap-col p strong { color: var(--star); font-weight: 500; }
+
+  /* ARTICLES GRID (Substack / Medium / LinkedIn) */
+  .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 50px; background: var(--line); border: 1px solid var(--line); }
+  @media (max-width: 860px) { .articles-grid { grid-template-columns: 1fr; } }
+  .article-card { background: var(--void); padding: 38px 32px; display: flex; flex-direction: column; transition: background .3s; text-decoration: none; }
+  .article-card:hover { background: rgba(217,138,61,0.04); }
+  .article-card .csrc { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--amber-bright); margin-bottom: 14px; }
+  .article-card h3 { font-family: 'Cinzel', serif; font-weight: 600; font-size: 22px; color: var(--star); margin-bottom: 14px; line-height: 1.3; }
+  body.lang-hi .article-card h3 { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .article-card p { color: var(--star-dim); font-size: 17px; flex-grow: 1; margin-bottom: 18px; }
+  .article-card .ctag { display: inline-block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber-bright); border: 1px solid var(--line); padding: 6px 14px; border-radius: 20px; align-self: flex-start; }
+
+  /* EBOOKS GRID (3 books) */
+  .ebooks-sec { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ebooks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 50px; }
+  @media (max-width: 760px) { .ebooks-grid { grid-template-columns: 1fr; } }
+  .ebook-card { text-align: center; display: block; text-decoration: none; transition: transform .3s ease; }
+  .ebook-card:hover { transform: translateY(-6px); }
+  .ebook-cover {
+    width: 100%; aspect-ratio: 3/4.3; border-radius: 4px; margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: center; padding: 22px;
+    border: 1px solid var(--line); position: relative; overflow: hidden; transition: border-color .3s ease;
+  }
+  .ebook-card:hover .ebook-cover { border-color: var(--amber); }
+  .ebook-cover::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(217,138,61,0.18), transparent 70%); }
+  .ebook-cover .ebook-glyph { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--amber-bright); position: relative; z-index: 2; }
+  body.lang-hi .ebook-cover .ebook-glyph { font-family: 'Noto Sans Devanagari', sans-serif; letter-spacing: .02em; }
+  .ebook-cover .ebook-mark { font-size: 30px; margin-bottom: 14px; position: relative; z-index: 2; opacity: .85; }
+  .ebook-card h4 { font-family: 'Cinzel', serif; font-weight: 600; font-size: 19px; color: var(--star); margin-bottom: 8px; }
+  body.lang-hi .ebook-card h4 { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .ebook-card p { color: var(--star-dim); font-size: 16px; }
+  .ebook-cta { display: block; margin-top: 12px; font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber-bright); }
+
+  /* STORYBOOK (separate from ebooks) */
+  .storybook-note { margin-top: 44px; }
+  .storybook-card { max-width: 640px; margin: 0 auto; display: flex; gap: 20px; align-items: center; border: 1px solid var(--line); padding: 26px 30px; border-radius: 4px; background: rgba(217,138,61,0.03); }
+  @media (max-width: 560px) { .storybook-card { flex-direction: column; text-align: center; } }
+  .storybook-card .ebook-mark { font-size: 30px; opacity: .85; flex-shrink: 0; }
+  .storybook-card h4 { font-family: 'Cinzel', serif; font-weight: 600; font-size: 18px; color: var(--star); margin-bottom: 6px; }
+  body.lang-hi .storybook-card h4 { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .storybook-card p { color: var(--star-dim); font-size: 16px; }
+  .storybook-card p em { color: var(--amber-bright); font-style: normal; }
+  .more-note { text-align: center; color: var(--star-dim); font-size: 16px; margin-top: 20px; }
+  .more-note a { color: var(--amber-bright); text-decoration: underline; text-underline-offset: 3px; }
+  .more-note a:hover { color: var(--star); }
+
+  /* BOOK LAUNCH (Dharmant) */
+  .book-launch { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(217,138,61,0.08), transparent 70%); }
+  .launch-grid { display: grid; grid-template-columns: 220px 1fr; gap: 50px; align-items: center; margin-top: 44px; }
+  @media (max-width: 720px) { .launch-grid { grid-template-columns: 1fr; } }
+  .book-cover-big {
+    width: 220px; aspect-ratio: 3/4.4; border: 1px solid var(--amber); border-radius: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 26px;
+    box-shadow: 0 0 50px rgba(217,138,61,0.25); position: relative; overflow: hidden; margin: 0 auto;
+  }
+  .book-cover-big::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 90% 70% at 50% 15%, rgba(217,138,61,0.22), transparent 70%); }
+  .book-cover-big .bcb-mark { font-size: 36px; margin-bottom: 16px; position: relative; z-index: 2; }
+  .book-cover-big .bcb-title { font-family: 'Cinzel', serif; font-size: 22px; letter-spacing: .08em; color: var(--star); text-align: center; position: relative; z-index: 2; }
+  body.lang-hi .book-cover-big .bcb-title { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .book-cover-big .bcb-sub { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--star-dim); margin-top: 10px; position: relative; z-index: 2; }
+  .launch-text .launch-tag { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--amber-bright); margin-bottom: 14px; }
+  body.lang-hi .launch-text .launch-tag { letter-spacing: .04em; }
+  .launch-text h3 { font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); color: var(--star); margin-bottom: 16px; }
+  body.lang-hi .launch-text h3 { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .launch-text p { color: var(--star-dim); font-size: 19px; margin-bottom: 12px; }
+  .launch-text p strong { color: var(--star); font-weight: 500; }
+
+  /* INCLUDES */
+  .includes { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .includes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 50px; background: var(--line); border: 1px solid var(--line); }
+  @media (max-width: 900px) { .includes-grid { grid-template-columns: repeat(2, 1fr); } }
+  .include-cell { background: var(--void); padding: 38px 26px; text-align: center; }
+  .include-cell .num { font-family: 'Cinzel', serif; font-size: 26px; color: var(--amber-bright); margin-bottom: 8px; }
+  body.lang-hi .include-cell .num { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .include-cell .label { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--star-dim); }
+
+  /* WHO ITS FOR */
+  .check-grid { margin-top: 44px; display: grid; gap: 16px; }
+  .check-item { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .check-item .mark { color: var(--amber-bright); font-size: 16px; flex-shrink: 0; margin-top: 3px; }
+  .check-item p { color: var(--star-dim); font-size: 19px; }
+  .check-item p strong { color: var(--star); font-weight: 500; }
+
+  /* CONNECT (final links) */
+  .connect-sec { border-top: 1px solid var(--line); }
+  .connect-links-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
+  .connect-link-chip {
+    border: 1px solid var(--line); padding: 14px 30px; border-radius: 30px;
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: .04em;
+    color: var(--amber-bright); text-decoration: none; transition: all .25s;
+  }
+  .connect-link-chip:hover { border-color: var(--amber); background: rgba(217,138,61,0.08); transform: translateY(-2px); }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--line); padding: 24px 0; }
+  .faq-item h4 { font-family: 'Cinzel', serif; font-size: 17px; font-weight: 500; color: var(--star); margin-bottom: 10px; }
+  body.lang-hi .faq-item h4 { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .faq-item p { color: var(--star-dim); font-size: 18px; }
+
+  /* FINAL CTA */
+  .final-cta { text-align: center; border-top: 1px solid var(--line); }
+  .final-cta .glyph-row { font-size: 22px; color: var(--amber-bright); letter-spacing: .4em; margin-bottom: 26px; opacity: .85; text-shadow: 0 0 20px rgba(217,138,61,0.5); }
+  .final-cta h2 { max-width: 700px; margin: 0 auto 18px; }
+  .final-cta .lede { margin: 0 auto 40px; }
+  .final-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 6vw; text-align: center; }
+  footer .brandmark { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .16em; color: var(--amber-bright); margin-bottom: 10px; }
+  footer p { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--star-dim); opacity: .6; }
+  footer .foot-links { margin-top: 16px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  footer .foot-links a { color: var(--amber-bright); text-decoration: none; font-family: 'Inter', sans-serif; font-size: 12px; }
+  footer .foot-links a:hover { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero .om-sigil, .hero .eyebrow, .hero h1, .hero .sanskrit-line, .hero .sub, .hero-ctas, .scroll-cue { animation: none; opacity: 1; }
+    .scroll-cue .line { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .veil { display: none; }
+  }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber-bright); outline-offset: 3px; }
+
+  @media (max-width: 600px) { .lang-toggle { top: auto; bottom: 14px; right: 14px; } }
+</style>
+</head>
+<body class="lang-en">
+
+<div class="veil" id="veil">
+  <div class="veil-om">ॐ</div>
+</div>
+
+<canvas id="starfield"></canvas>
+<div class="nebula-glow"></div>
+
+<div class="lang-toggle">
+  <button class="active" id="btn-en" onclick="setLang('en')">EN</button>
+  <button id="btn-hi" onclick="setLang('hi')">हिं</button>
+</div>
+
+<div class="topbar">
+  <div class="brandmark"><span data-en="">SUMAN RAI</span><span data-hi="">सुमन राय</span></div>
+  <nav>
+    <a href="#about"><span data-en="">About</span><span data-hi="">परिचय</span></a>
+    <a href="#ebooks"><span data-en="">Ebooks</span><span data-hi="">ईबुक्स</span></a>
+    <a href="#book"><span data-en="">Dharmant</span><span data-hi="">धर्मांत</span></a>
+    <a href="#writing"><span data-en="">Writing</span><span data-hi="">लेखन</span></a>
+    <a href="#connect-final"><span data-en="">Connect</span><span data-hi="">जुड़ें</span></a>
+  </nav>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="om-sigil">ॐ</div>
+  <div class="eyebrow"><span data-en="">Spiritual Thinker · Cognitive Futurist · Author</span><span data-hi="">आध्यात्मिक चिंतक · कॉग्निटिव फ्यूचरिस्ट · लेखिका</span></div>
+  <h1 data-en="">Suman Rai</h1>
+  <h1 data-hi="">सुमन राय</h1>
+  <div class="sanskrit-line">सुमन राय
+    <span class="byline" data-en="">Ancient truths, written for what's next</span>
+    <span class="byline" data-hi="">प्राचीन सत्य, आने वाले समय के लिए</span>
+  </div>
+  <p class="sub" data-en="">I translate Sanatan wisdom — Gita, Ramayana, Mahabharata, Upanishads, Vedas, Puranas — into clarity for the anxiety, confusion and uncertainty of modern life.</p>
+  <p class="sub" data-hi="">मैं सनातन ज्ञान — गीता, रामायण, महाभारत, उपनिषद, वेद, पुराण — को आज की चिंता, उलझन और अनिश्चितता के लिए सरल भाषा में लाती हूँ।</p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="https://instagram.com/thesumanrai" target="_blank" rel="noopener">
+      <span data-en="">Follow @thesumanrai →</span><span data-hi="">@thesumanrai फॉलो करें →</span>
+    </a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/suman-rai-3569b93ba" target="_blank" rel="noopener">
+      <span data-en="">Connect on LinkedIn</span><span data-hi="">LinkedIn पर जुड़ें</span>
+    </a>
+  </div>
+  <div class="scroll-cue"><span data-en="">Descend</span><span data-hi="">आगे बढ़ें</span><span class="line"></span></div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 0, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- ABOUT -->
+<section class="about-sec reveal" id="about">
+  <div class="wrap">
+    <div class="eyebrow-label"><span data-en="">About</span><span data-hi="">परिचय</span></div>
+    <h2 class="title" data-en="">Bridging ancient principles with modern life.</h2>
+    <h2 class="title" data-hi="">प्राचीन सिद्धांतों को आज के जीवन से जोड़ना।</h2>
+
+    <div class="about-grid">
+      <div class="about-portrait">
+        <img src="assets/suman-rai.jpg" alt="Portrait of Suman Rai">
+      </div>
+      <div class="about-text">
+        <p data-en=""><strong>Suman Rai</strong> is a Spiritual Thinker and Cognitive Futurist working at the intersection of Sanatan philosophy and modern psychology — helping people understand the present clearly, navigate uncertainty intelligently, and align with what's coming next.</p>
+        <p data-hi=""><strong>सुमन राय</strong> एक आध्यात्मिक चिंतक और कॉग्निटिव फ्यूचरिस्ट हैं, जो सनातन दर्शन और आधुनिक मनोविज्ञान के संगम पर काम करती हैं — लोगों को वर्तमान को स्पष्टता से समझने, अनिश्चितता को समझदारी से पार करने, और आगे आने वाले समय के साथ तालमेल बिठाने में मदद करते हुए।</p>
+        <p data-en="">Her work draws on the Gita, the Upanishads, the Vedas, the Puranas, the Ramayana, and the Mahabharata — not as history to be preserved, but as instruments for reading the present. She studies how ancient frameworks for the mind, for dharma, and for change can sharpen modern judgement around anxiety, purpose, career, technology, and the pace of a world that rarely slows down.</p>
+        <p data-hi="">उनका काम गीता, उपनिषद, वेद, पुराण, रामायण और महाभारत पर आधारित है — इतिहास के रूप में संजोने के लिए नहीं, बल्कि वर्तमान को पढ़ने के औज़ार के रूप में। वे यह समझती हैं कि मन, धर्म और बदलाव के प्राचीन ढांचे कैसे आज की चिंता, उद्देश्य, करियर, तकनीक, और एक कभी न रुकने वाली दुनिया की रफ़्तार को समझने में मदद कर सकते हैं।</p>
+        <p data-en="">She is the author of three ebooks — <strong>Awakening</strong>, <strong>Lifeboat</strong>, and <strong>Mantras</strong> — a storybook for young readers, <strong>Little Sparks of Sanatan</strong>, and is currently completing her debut novel, <strong>Dharmant</strong>. Alongside her writing, she shares reflections and daily teachings through a broadcast channel on Instagram.</p>
+        <p data-hi="">वे तीन ईबुक्स — <strong>जागृति</strong>, <strong>लाइफबोट</strong>, और <strong>मंत्र</strong> — के साथ-साथ बच्चों के लिए लिखी गई कहानी की किताब <strong>सनातन की छोटी किरणें</strong> की लेखिका हैं, और फ़िलहाल अपनी पहली उपन्यास <strong>धर्मांत</strong> पूरी कर रही हैं। लेखन के साथ-साथ, वे Instagram पर एक broadcast channel के ज़रिए अपने विचार और रोज़ाना शिक्षाएं साझा करती हैं।</p>
+        <p data-en="">Based in Bengaluru. This site is her complete body of work — her ebooks, her storybook, and her debut novel.</p>
+        <p data-hi="">बेंगलुरु में स्थित। यह साइट उनके पूरे काम का संग्रह है — उनकी ईबुक्स, उनकी कहानी की किताब, और उनकी पहली उपन्यास।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 60, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- CONTACT (telegram/whatsapp) -->
+<section class="contact-strip reveal">
+  <div class="wrap-narrow">
+    <svg class="ct-icon" viewBox="0 0 24 24" fill="none" style="margin:0 auto;">
+      <circle cx="12" cy="12" r="11" stroke="#f0ad5c" stroke-width="1"/>
+      <path d="M6 12l4.5 1.5L18 7l-3 10-3.5-3-2 2-1-3z" stroke="#f0ad5c" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+    </svg>
+    <h3 data-en="">A daily signal, beyond the noise.</h3>
+    <h3 data-hi="">रोज़ का एक संकेत, शोर से परे।</h3>
+    <p data-en="">I run a daily broadcast channel on Instagram — one small Sanatan teaching every day, something to make your day, and your life, a little better.</p>
+    <p data-hi="">मैं Instagram पर रोज़ाना एक broadcast channel चलाती हूं — हर दिन एक छोटी सनातन शिक्षा, कुछ ऐसा जो तुम्हारे दिन को, और तुम्हारी ज़िंदगी को, थोड़ा बेहतर बना दे।</p>
+    <div class="hero-ctas" style="margin-top:8px;">
+      <a class="btn btn-ghost" href="https://instagram.com/thesumanrai" target="_blank" rel="noopener">
+        <span data-en="">DM on Instagram to Join</span><span data-hi="">जॉइन करने के लिए Instagram पर DM करें</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 0, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- PILLARS -->
+<section class="pillars-sec reveal">
+  <div class="wrap">
+    <div class="eyebrow-label"><span data-en="">The Source Texts</span><span data-hi="">मूल ग्रंथ</span></div>
+    <h2 class="title" data-en="">Six pillars of Sanatan wisdom.</h2>
+    <h2 class="title" data-hi="">सनातन ज्ञान के छह स्तंभ।</h2>
+    <p class="lede" data-en="">Every lesson is rooted in a real source — never invented, always translated.</p>
+    <p class="lede" data-hi="">हर पाठ एक वास्तविक स्रोत पर आधारित है — कभी मनगढ़ंत नहीं, हमेशा अनुवादित।</p>
+    <div class="pillars-row">
+      <span class="pillar-chip">Gita / गीता</span>
+      <span class="pillar-chip">Ramayana / रामायण</span>
+      <span class="pillar-chip">Mahabharata / महाभारत</span>
+      <span class="pillar-chip">Upanishads / उपनिषद</span>
+      <span class="pillar-chip">Vedas / वेद</span>
+      <span class="pillar-chip">Puranas / पुराण</span>
+    </div>
+  </div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 60, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- GAP -->
+<section class="gap-sec reveal">
+  <div class="wrap">
+    <div class="eyebrow-label"><span data-en="">The Gap</span><span data-hi="">वो खाई</span></div>
+    <h2 class="title" data-en="">You don't need more advice. You need older answers.</h2>
+    <h2 class="title" data-hi="">तुम्हें और advice नहीं चाहिए। तुम्हें पुराने जवाब चाहिए।</h2>
+    <div class="shloka">
+      कर्मण्येवाधिकारस्ते मा फलेषु कदाचन
+      <span class="translit" data-en="">"Your right is to action alone, never to its fruits."</span>
+      <span class="translit" data-hi="">"तुम्हारा अधिकार केवल कर्म पर है, फल पर कभी नहीं।"</span>
+      <span class="credit">Bhagavad Gita, 2.47</span>
+    </div>
+    <div class="gap-grid">
+      <div class="gap-col">
+        <div class="gtag" data-en="">What modern life gives you</div>
+        <div class="gtag" data-hi="">आज की ज़िंदगी क्या देती है</div>
+        <p data-en="">Anxiety about a future that won't sit still. A career that feels directionless. <strong>Information overload, wisdom scarcity.</strong></p>
+        <p data-hi="">ऐसे भविष्य की चिंता जो टिकता ही नहीं। एक career जो दिशाहीन लगती है। <strong>जानकारी ढेर सारी, समझ बहुत कम।</strong></p>
+      </div>
+      <div class="gap-col">
+        <div class="gtag" data-en="">What the Gita already answered</div>
+        <div class="gtag" data-hi="">गीता ने पहले ही जो जवाब दिया</div>
+        <p data-en="">Arjuna asked these exact questions 5,000 years ago. <strong>The answer was written down — you just haven't read it for your life yet.</strong></p>
+        <p data-hi="">अर्जुन ने 5,000 साल पहले ठीक यही सवाल पूछे थे। <strong>जवाब लिखा जा चुका है — बस तुमने अभी तक अपनी ज़िंदगी के लिए नहीं पढ़ा।</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 0, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- EBOOKS (3) -->
+<section class="ebooks-sec reveal" id="ebooks">
+  <div class="wrap">
+    <div class="eyebrow-label"><span data-en="">Ebooks</span><span data-hi="">ईबुक्स</span></div>
+    <h2 class="title" data-en="">Three ebooks, available now.</h2>
+    <h2 class="title" data-hi="">तीन ईबुक्स, अभी उपलब्ध।</h2>
+    <p class="lede" data-en="">All three are live on Gumroad — tap a cover to get your copy. For more updates, follow along on Instagram.</p>
+    <p class="lede" data-hi="">तीनों अभी Gumroad पर उपलब्ध हैं — अपनी कॉपी पाने के लिए कवर पर टैप करें। और अपडेट्स के लिए Instagram पर साथ बने रहें।</p>
+
+    <div class="ebooks-grid">
+      <a class="ebook-card" href="https://sumanrai3.gumroad.com/l/svuyj" target="_blank" rel="noopener">
+        <div class="ebook-cover">
+          <div class="ebook-mark">☉</div>
+          <div class="ebook-glyph"><span data-en="">Awakening</span><span data-hi="">जागृति</span></div>
+        </div>
+        <h4 data-en="">Awakening</h4>
+        <h4 data-hi="">जागृति</h4>
+        <p data-en="">Meaningful teachings that help you navigate life with greater awareness and inner purpose.</p>
+        <p data-hi="">अर्थपूर्ण शिक्षाएं जो तुम्हें ज़िंदगी को अधिक जागरूकता और भीतरी उद्देश्य के साथ जीने में मदद करती हैं।</p>
+        <span class="ebook-cta"><span data-en="">Get it on Gumroad →</span><span data-hi="">Gumroad पर पाएं →</span></span>
+      </a>
+
+      <a class="ebook-card" href="https://sumanrai3.gumroad.com/l/ivqhm" target="_blank" rel="noopener">
+        <div class="ebook-cover">
+          <div class="ebook-mark">⚓</div>
+          <div class="ebook-glyph"><span data-en="">Lifeboat</span><span data-hi="">लाइफबोट</span></div>
+        </div>
+        <h4 data-en="">Lifeboat</h4>
+        <h4 data-hi="">लाइफबोट</h4>
+        <p data-en="">For anyone going through a difficult season of life — something steady to hold onto.</p>
+        <p data-hi="">उन सभी के लिए जो ज़िंदगी के मुश्किल दौर से गुज़र रहे हैं — थामने के लिए एक स्थिर सहारा।</p>
+        <span class="ebook-cta"><span data-en="">Get it on Gumroad →</span><span data-hi="">Gumroad पर पाएं →</span></span>
+      </a>
+
+      <a class="ebook-card" href="https://sumanrai3.gumroad.com/l/ywvlvt" target="_blank" rel="noopener">
+        <div class="ebook-cover">
+          <div class="ebook-mark">ॐ</div>
+          <div class="ebook-glyph"><span data-en="">Mantras</span><span data-hi="">मंत्र</span></div>
+        </div>
+        <h4 data-en="">Mantras</h4>
+        <h4 data-hi="">मंत्र</h4>
+        <p data-en="">Ancient, unspoken mantras to help you take control of your life.</p>
+        <p data-hi="">प्राचीन, अनकहे मंत्र जो तुम्हें अपनी ज़िंदगी पर नियंत्रण पाने में मदद करते हैं।</p>
+        <span class="ebook-cta"><span data-en="">Get it on Gumroad →</span><span data-hi="">Gumroad पर पाएं →</span></span>
+      </a>
+    </div>
+
+    <div class="storybook-note">
+      <div class="storybook-card">
+        <div class="ebook-mark">✦</div>
+        <div class="storybook-text">
+          <h4 data-en="">Little Sparks of Sanatan</h4>
+          <h4 data-hi="">सनातन की छोटी किरणें</h4>
+          <p data-en=""><em>Not an ebook — a storybook for kids.</em> Mythology and values retold simply, for young readers.</p>
+          <p data-hi=""><em>ईबुक नहीं — बच्चों के लिए एक कहानी की किताब।</em> पौराणिक कथाएं और मूल्य, बच्चों के लिए सरल भाषा में।</p>
+        </div>
+      </div>
+      <p class="more-note" data-en="">More ebooks and storybooks for kids are available through direct contact — <a href="https://www.instagram.com/thesumanrai?igsh=MXhobG42aDNwOXM4cA==" target="_blank" rel="noopener">DM on Instagram</a> to ask.</p>
+      <p class="more-note" data-hi="">और ईबुक्स और बच्चों की कहानी की किताबें सीधे संपर्क करने पर उपलब्ध हैं — पूछने के लिए <a href="https://www.instagram.com/thesumanrai?igsh=MXhobG42aDNwOXM4cA==" target="_blank" rel="noopener">Instagram पर DM करें</a>।</p>
+    </div>
+  </div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 0, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- DHARMANTH BOOK LAUNCH -->
+<section class="book-launch reveal" id="book">
+  <div class="wrap">
+    <div class="eyebrow-label"><span data-en="">Coming Soon</span><span data-hi="">जल्द आ रहा है</span></div>
+    <h2 class="title" data-en="">A book is being born.</h2>
+    <h2 class="title" data-hi="">एक किताब जन्म ले रही है।</h2>
+
+    <div class="launch-grid">
+      <div class="book-cover-big">
+        <div class="bcb-mark">ॐ</div>
+        <div class="bcb-title">Dharmant</div>
+        <div class="bcb-sub"><span data-en="">A Novel by Suman Rai</span><span data-hi="">सुमन राय की रचना</span></div>
+      </div>
+      <div class="launch-text">
+        <div class="launch-tag"><span data-en="">Debut Book · On the Way</span><span data-hi="">पहली किताब · आने वाली है</span></div>
+        <h3>Dharmant</h3>
+        <p data-en=""><strong>I am the author</strong> of Dharmant — my debut book, currently being readied for launch. It carries the same thread as everything else on this page: Sanatan wisdom, made legible for a mind living in the modern world.</p>
+        <p data-hi=""><strong>मैं Dharmant की लेखिका हूं</strong> — मेरी पहली किताब, जो अभी launch के लिए तैयार हो रही है। इसमें वही धागा है जो इस पूरे पेज में है: सनातन ज्ञान, आज की दुनिया में जीने वाले मन के लिए सुलभ बनाया गया।</p>
+        <p data-en="">Follow along on Instagram or LinkedIn for the launch date and how to get your copy.</p>
+        <p data-hi="">Launch की तारीख और किताब पाने के तरीके के लिए Instagram या LinkedIn पर साथ बने रहें।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 0, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- ARTICLES & WRITING -->
+<section class="articles-sec reveal" id="writing">
+  <div class="wrap">
+    <div class="eyebrow-label"><span data-en="">Articles &amp; Writing</span><span data-hi="">लेख और लेखन</span></div>
+    <h2 class="title" data-en="">The written reality of Sanatan Dharma.</h2>
+    <h2 class="title" data-hi="">सनातन धर्म की लिखी हुई सच्चाई।</h2>
+    <p class="lede" data-en="">Long-form reflections on life, dharma, and the mind — published across Substack, Medium, and LinkedIn. Tap through to read.</p>
+    <p class="lede" data-hi="">जीवन, धर्म और मन पर लंबे लेख — Substack, Medium, और LinkedIn पर प्रकाशित। पढ़ने के लिए टैप करें।</p>
+
+    <div class="articles-grid">
+      <a class="article-card" href="https://substack.com/@thesumanrai?r=8nh6ck&utm_campaign=profile&utm_medium=profile-page" target="_blank" rel="noopener">
+        <div class="csrc">Substack</div>
+        <h3 data-en="">Essays &amp; Reflections</h3>
+        <h3 data-hi="">निबंध और चिंतन</h3>
+        <p data-en="">Ongoing long-form writing on Sanatan thought, the mind, and modern life.</p>
+        <p data-hi="">सनातन विचार, मन, और आधुनिक जीवन पर निरंतर लंबे लेख।</p>
+        <span class="ctag" data-en="">Read on Substack →</span><span class="ctag" data-hi="">Substack पर पढ़ें →</span>
+      </a>
+
+      <a class="article-card" href="https://medium.com/@sumanrai.work" target="_blank" rel="noopener">
+        <div class="csrc">Medium</div>
+        <h3 data-en="">Essays on Dharma &amp; Life</h3>
+        <h3 data-hi="">धर्म और जीवन पर लेख</h3>
+        <p data-en="">Published pieces exploring Sanatan wisdom and the realities of everyday living.</p>
+        <p data-hi="">सनातन ज्ञान और रोज़मर्रा की ज़िंदगी की सच्चाइयों पर प्रकाशित लेख।</p>
+        <span class="ctag" data-en="">Read on Medium →</span><span class="ctag" data-hi="">Medium पर पढ़ें →</span>
+      </a>
+
+      <a class="article-card" href="https://www.linkedin.com/in/suman-rai-3569b93ba?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">
+        <div class="csrc">LinkedIn</div>
+        <h3 data-en="">Notes &amp; Perspectives</h3>
+        <h3 data-hi="">नोट्स और विचार</h3>
+        <p data-en="">Shorter reflections on dharma, discipline, and navigating a fast-changing world.</p>
+        <p data-hi="">धर्म, अनुशासन, और तेज़ी से बदलती दुनिया पर छोटे विचार।</p>
+        <span class="ctag" data-en="">Read on LinkedIn →</span><span class="ctag" data-hi="">LinkedIn पर पढ़ें →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 60, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- INCLUDES -->
+<section class="includes reveal">
+  <div class="wrap">
+    <div class="eyebrow-label"><span data-en="">The Full Body of Work</span><span data-hi="">पूरा संग्रह</span></div>
+    <h2 class="title" data-en="">Everything, in one place.</h2>
+    <h2 class="title" data-hi="">सब कुछ, एक जगह।</h2>
+    <div class="includes-grid">
+      <div class="include-cell"><div class="num">03</div><div class="label"><span data-en="">Ebooks</span><span data-hi="">ईबुक्स</span></div></div>
+      <div class="include-cell"><div class="num">01</div><div class="label"><span data-en="">Storybook for Kids</span><span data-hi="">बच्चों की कहानी की किताब</span></div></div>
+      <div class="include-cell"><div class="num">01</div><div class="label"><span data-en="">Debut Novel</span><span data-hi="">पहली उपन्यास</span></div></div>
+      <div class="include-cell"><div class="num">∞</div><div class="label"><span data-en="">Daily Updates on Instagram</span><span data-hi="">Instagram पर रोज़ाना अपडेट्स</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 0, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- WHO ITS FOR -->
+<section class="check-sec reveal">
+  <div class="wrap-narrow">
+    <div class="eyebrow-label"><span data-en="">This Is For You If</span><span data-hi="">यह तुम्हारे लिए है अगर</span></div>
+    <h2 class="title" data-en="">You want roots, not just routines.</h2>
+    <h2 class="title" data-hi="">तुम्हें जड़ें चाहिए, सिर्फ रूटीन नहीं।</h2>
+    <div class="check-grid">
+      <div class="check-item"><span class="mark">✦</span><p data-en=""><strong>Anxiety about the future</strong> feels constant, and you want a framework, not a quick fix.</p><p data-hi=""><strong>भविष्य की चिंता</strong> लगातार महसूस होती है, और तुम्हें framework चाहिए, quick fix नहीं।</p></span></div>
+      <div class="check-item"><span class="mark">✦</span><p data-en=""><strong>Your career feels directionless</strong> despite working hard.</p><p data-hi=""><strong>तुम्हारा करियर दिशाहीन लगता है</strong> मेहनत के बावजूद।</p></span></div>
+      <div class="check-item"><span class="mark">✦</span><p data-en=""><strong>You're raising or teaching children</strong> and want Sanatan stories that actually land for them.</p><p data-hi=""><strong>तुम बच्चों की परवरिश या पढ़ाई में हो</strong> और सनातन कहानियां चाहते हो जो उनके लिए असल में काम करें।</p></span></div>
+      <div class="check-item"><span class="mark">✦</span><p data-en=""><strong>You're drawn to Sanatan philosophy</strong> but the texts feel dense on your own.</p><p data-hi=""><strong>तुम सनातन दर्शन की तरफ खिंचते हो</strong> लेकिन ग्रंथ खुद पढ़ने में भारी लगते हैं।</p></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 60, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- CONNECT -->
+<section class="connect-sec reveal" id="connect-final">
+  <div class="wrap-narrow" style="text-align:center;">
+    <div class="eyebrow-label" style="justify-content:center;"><span data-en="">Want to Connect?</span><span data-hi="">जुड़ना चाहते हैं?</span></div>
+    <h2 class="title" data-en="">Find her across the web.</h2>
+    <h2 class="title" data-hi="">उन्हें इंटरनेट पर कहीं भी खोजें।</h2>
+    <p class="lede" style="margin:0 auto 10px;" data-en="">Ebooks, articles, daily reflections, and everything next — all in one place.</p>
+    <p class="lede" style="margin:0 auto 10px;" data-hi="">ईबुक्स, लेख, रोज़ाना विचार, और आगे जो कुछ भी आए — सब एक ही जगह।</p>
+
+    <div class="connect-links-grid">
+      <a class="connect-link-chip" href="https://www.linkedin.com/in/suman-rai-3569b93ba?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="connect-link-chip" href="https://www.instagram.com/thesumanrai?igsh=MXhobG42aDNwOXM4cA==" target="_blank" rel="noopener">Instagram</a>
+      <a class="connect-link-chip" href="https://substack.com/@thesumanrai?r=8nh6ck&utm_campaign=profile&utm_medium=profile-page" target="_blank" rel="noopener">Substack</a>
+      <a class="connect-link-chip" href="https://medium.com/@sumanrai.work" target="_blank" rel="noopener">Medium</a>
+      <a class="connect-link-chip" href="https://youtube.com/@raisumanyt?si=g3ysWBQM9KZruaDg" target="_blank" rel="noopener">YouTube</a>
+      <a class="connect-link-chip" href="https://www.facebook.com/share/1HNjmifHh9/" target="_blank" rel="noopener">Facebook</a>
+      <a class="connect-link-chip" href="https://in.pinterest.com/thsumanrai/" target="_blank" rel="noopener">Pinterest</a>
+    </div>
+  </div>
+</section>
+
+<div class="orbit-divider reveal"><svg viewBox="0 0 1080 60"><path d="M0 30 Q 270 0, 540 30 T 1080 30"/><circle cx="540" cy="30" r="3"/></svg></div>
+
+<!-- FAQ -->
+<section class="faq-sec reveal" id="faq">
+  <div class="wrap-narrow">
+    <div class="eyebrow-label"><span data-en="">Before You Begin</span><span data-hi="">शुरू करने से पहले</span></div>
+    <h2 class="title" data-en="">Questions, answered.</h2>
+    <h2 class="title" data-hi="">सवालों के जवाब।</h2>
+
+    <div class="faq-item">
+      <h4 data-en="">Do I need to know Sanskrit or read scriptures already?</h4>
+      <h4 data-hi="">क्या मुझे संस्कृत आनी चाहिए या शास्त्र पहले से पढ़े होने चाहिए?</h4>
+      <p data-en="">Not at all. Every teaching is translated and explained in plain Hindi/English.</p>
+      <p data-hi="">बिल्कुल नहीं। हर शिक्षा को सरल हिंदी/अंग्रेज़ी में अनुवादित और समझाया गया है।</p>
+    </div>
+    <div class="faq-item">
+      <h4 data-en="">Is the children's storybook religious in nature?</h4>
+      <h4 data-hi="">क्या बच्चों की कहानी की किताब धार्मिक है?</h4>
+      <p data-en="">It draws from mythology, but the focus is values and character — kindness, courage, honesty — told as stories.</p>
+      <p data-hi="">यह पौराणिक कथाओं से ली गई है, पर ध्यान मूल्यों और चरित्र पर है — दयालुता, साहस, सच्चाई — कहानियों के रूप में।</p>
+    </div>
+    <div class="faq-item">
+      <h4 data-en="">Where can I get the ebooks, and how do I stay updated?</h4>
+      <h4 data-hi="">मुझे ईबुक्स कहां मिलेंगी, और अपडेट कैसे रहूं?</h4>
+      <p data-en="">All three ebooks are available directly on Gumroad — just tap a cover above. For more updates and the daily broadcast, follow @thesumanrai on Instagram.</p>
+      <p data-hi="">तीनों ईबुक्स सीधे Gumroad पर उपलब्ध हैं — बस ऊपर किसी कवर पर टैप करें। और अपडेट्स और रोज़ाना broadcast के लिए Instagram पर @thesumanrai को फॉलो करें।</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta reveal">
+  <div class="wrap-narrow">
+    <div class="glyph-row">ॐ</div>
+    <h2 class="title" data-en="">The answers were written long before the question felt new.</h2>
+    <h2 class="title" data-hi="">जवाब बहुत पहले लिखे जा चुके हैं, सवाल भले ही नया लगे।</h2>
+    <p class="lede" style="margin:0 auto;" data-en="">Let's read them together.</p>
+    <p class="lede" style="margin:0 auto;" data-hi="">आओ उन्हें साथ में पढ़ें।</p>
+    <div class="final-ctas">
+      <a class="btn btn-primary" href="https://instagram.com/thesumanrai" target="_blank" rel="noopener">
+        <span data-en="">Follow on Instagram →</span><span data-hi="">Instagram पर फॉलो करें →</span>
+      </a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/suman-rai-3569b93ba" target="_blank" rel="noopener">
+        <span data-en="">Connect on LinkedIn →</span><span data-hi="">LinkedIn पर जुड़ें →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="brandmark"><span data-en="">SUMAN RAI</span><span data-hi="">सुमन राय</span></div>
+  <p data-en="">Translating Sanatan Wisdom for the Modern World.</p>
+  <p data-hi="">सनातन ज्ञान का अनुवाद, आधुनिक जीवन के लिए।</p>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/in/suman-rai-3569b93ba?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/thesumanrai?igsh=MXhobG42aDNwOXM4cA==" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://substack.com/@thesumanrai?r=8nh6ck&utm_campaign=profile&utm_medium=profile-page" target="_blank" rel="noopener">Substack</a>
+    <a href="https://medium.com/@sumanrai.work" target="_blank" rel="noopener">Medium</a>
+    <a href="https://youtube.com/@raisumanyt?si=g3ysWBQM9KZruaDg" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.facebook.com/share/1HNjmifHh9/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://in.pinterest.com/thsumanrai/" target="_blank" rel="noopener">Pinterest</a>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.classList.remove('lang-en', 'lang-hi');
+    document.body.classList.add('lang-' + lang);
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+  }
+
+  // veil entrance
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('veil').classList.add('hide'), 500);
+  });
+
+  // scroll reveal
+  (function() {
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.15 });
+    els.forEach(el => io.observe(el));
+  })();
+
+  // ===== STARFIELD (nebula-toned) =====
+  (function() {
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let w, h, stars, reduced;
+    reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = document.documentElement.scrollHeight;
+      generateStars();
+    }
+
+    function generateStars() {
+      const count = Math.floor((w * h) / 4000);
+      stars = [];
+      for (let i = 0; i < count; i++) {
+        const big = Math.random() < 0.06;
+        const palette = Math.random();
+        let color;
+        if (palette < 0.6) color = '232,227,215'; // warm white
+        else if (palette < 0.85) color = '143,184,217'; // ice blue
+        else color = '240,173,92'; // amber
+
+        stars.push({
+          x: Math.random() * w, y: Math.random() * h,
+          r: big ? (Math.random() * 1.3 + 1.1) : (Math.random() * 0.9 + 0.3),
+          baseAlpha: Math.random() * 0.5 + 0.35,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.015 + 0.004,
+          color
+        });
+      }
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        const tw = reduced ? 1 : Math.sin(t * s.speed + s.phase) * 0.35 + 0.65;
+        const alpha = s.baseAlpha * tw;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.color},${alpha})`;
+        ctx.fill();
+        if (s.r > 1.2) {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(217,138,61,${alpha * 0.12})`;
+          ctx.fill();
+        }
+      }
+      if (!reduced) requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw(0);
+  })();
+
+  // ===== FLOATING SANSKRIT FRAGMENTS =====
+  (function() {
+    const fragments = [
+      'ॐ', 'सत्यमेव जयते', 'अहं ब्रह्मास्मि', 'वसुधैव कुटुम्बकम्',
+      'योगस्थः कुरु कर्माणि', 'तत्त्वमसि', 'सर्वं खल्विदं ब्रह्म',
+      'धर्मो रक्षति रक्षितः', 'नेति नेति', 'शान्तिः शान्तिः शान्तिः',
+      'सुमन राय'
+    ];
+    const sectionsToSeed = document.querySelectorAll('main > section');
+    let count = 0;
+    sectionsToSeed.forEach((sec, idx) => {
+      if (idx % 2 !== 0) return;
+      if (count >= 8) return;
+      const frag = document.createElement('div');
+      frag.className = 'sk-float';
+      frag.textContent = fragments[count % fragments.length];
+      const sizes = [14, 16, 22, 30, 18, 38, 15, 20];
+      frag.style.fontSize = sizes[count % sizes.length] + 'px';
+      frag.style.left = (6 + Math.random() * 80) + '%';
+      frag.style.top = (8 + Math.random() * 78) + '%';
+      frag.style.transform = `rotate(${(Math.random() * 10 - 5)}deg)`;
+      sec.style.position = sec.style.position || 'relative';
+      sec.appendChild(frag);
+      count++;
+    });
+  })();
+</script>
+</body>
+</html>
